@@ -1,0 +1,9 @@
+Copyright (c) 2026 PixelatedArc. All rights reserved.
+
+This software and its source code are private and proprietary. No permission is
+granted to copy, modify, distribute, sublicense or sell it, in whole or in part,
+without prior written permission from the copyright holder.
+
+Third-party components keep their own licenses: Electron (MIT), Playwright (Apache-2.0),
+axe-core (MPL-2.0), Inter typeface (SIL Open Font License 1.1), Anthropic SDK (MIT),
+electron-updater (MIT).

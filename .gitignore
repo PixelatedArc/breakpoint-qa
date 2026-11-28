@@ -1,0 +1,10 @@
+node_modules/
+dist/
+reports/
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.*
+# Local settings and API keys live in the user's app-data folder, never in the repo.
+settings.json

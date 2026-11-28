@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Breakpoint QA</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="titlebar"></div>
+  <aside class="sidebar">
+    <div class="logo">
+      <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#80e9ff"/><stop offset=".45" stop-color="#7a73ff"/><stop offset="1" stop-color="#ff6b8b"/></linearGradient>
+        </defs>
+        <rect width="64" height="64" rx="18" fill="url(#lg)"/>
+        <rect x="14" y="16" width="36" height="6" rx="3" fill="#fff"/>
+        <rect x="14" y="29" width="26" height="6" rx="3" fill="#fff" opacity=".9"/>
+        <rect x="14" y="42" width="15" height="6" rx="3" fill="#fff" opacity=".8"/>
+      </svg>
+      <div><b>Breakpoint QA</b><small>Website QA reports</small></div>
+    </div>
+    <nav class="nav" id="nav">
+      <div class="nav-indicator" id="navIndicator"></div>
+    </nav>
+    <div class="activity" id="activity"></div>
+    <div class="side-foot"><span id="version">v1.0.0</span><span id="updateNote"></span></div>
+  </aside>
+  <main class="view" id="view"></main>
+  <div id="overlay"></div>
+  <div id="toasts"></div>
+  <script src="gradient.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

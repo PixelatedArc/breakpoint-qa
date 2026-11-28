@@ -1,0 +1,112 @@
+{
+  "name": "breakpoint-qa",
+  "productName": "Breakpoint QA",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Responsive QA and bug audit desktop app for live websites, built for Webflow sites.",
+  "author": "PixelatedArc",
+  "license": "UNLICENSED",
+  "main": "app/main.js",
+  "bin": {
+    "breakpoint-qa": "cli/qa.js"
+  },
+  "scripts": {
+    "start": "electron .",
+    "scan": "node cli/qa.js",
+    "test": "node test/run-tests.js",
+    "dist": "electron-builder --publish never",
+    "dist:win": "electron-builder --win --publish never",
+    "release": "electron-builder --publish always"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
+    "@fontsource-variable/inter": "^5.3.0",
+    "axe-core": "^4.14.1",
+    "electron-updater": "^6.8.11",
+    "playwright-core": "^1.65.1"
+  },
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0"
+  },
+  "engines": {
+    "node": ">=22.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/PixelatedArc/breakpoint-qa.git"
+  },
+  "build": {
+    "appId": "com.pixelatedarc.breakpointqa",
+    "productName": "Breakpoint QA",
+    "copyright": "Copyright \u00a9 2026 PixelatedArc",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "app/**",
+      "engine/**",
+      "cli/**",
+      "build/icon.png",
+      "package.json",
+      "!**/*.map",
+      "!**/*.md"
+    ],
+    "asarUnpack": [
+      "node_modules/playwright-core/**",
+      "node_modules/axe-core/axe.min.js"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "artifactName": "Breakpoint-QA-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Breakpoint QA",
+      "deleteAppDataOnUninstall": false
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "category": "public.app-category.developer-tools",
+      "icon": "build/icon.png",
+      "artifactName": "Breakpoint-QA-${version}-${arch}.${ext}"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Development",
+      "icon": "build/icon.png",
+      "artifactName": "Breakpoint-QA-${version}.${ext}"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "PixelatedArc",
+        "repo": "breakpoint-qa",
+        "releaseType": "draft"
+      }
+    ]
+  }
+}
